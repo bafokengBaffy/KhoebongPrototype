@@ -1,0 +1,869 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Plan | Khoebong.com</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .premium-hero {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: 100%;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card.popular {
+            border-color: #f59e0b;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #f59e0b;
+        }
+        
+        .pricing-badge {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            width: 60px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #6c757d;
+        }
+        
+        .feature-highlight {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #4361ee, #4cc9f0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover {
+            border-color: #4361ee;
+            background: #f8f9fa;
+        }
+        
+        .file-upload-area.dragover {
+            border-color: #4361ee;
+            background: rgba(67, 97, 238, 0.1);
+        }
+        
+        .uploaded-files {
+            margin-top: 1rem;
+        }
+        
+        .uploaded-file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .file-size {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .remove-file {
+            color: #ef4444;
+            cursor: pointer;
+        }
+        
+        .audio-recorder-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store logo-icon"></i>
+                <span class="brand-text">KHOEBONG</span>
+                <small class="badge badge-pill">.com</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Plans</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="free-plan.html">Free Plan</a></li>
+                            <li><a class="dropdown-item active" href="premium-plan.html">Premium Plan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="update.html"><i class="fas fa-sync-alt"></i> Update</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sales-agents.html"><i class="fas fa-users"></i> Agents</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> Tools</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="premium-hero py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Premium Business Listing</h1>
+                    <p class="lead mb-4">Get maximum visibility with our premium features. Stand out from competitors and attract more customers.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#register" class="btn btn-light btn-lg">
+                            <i class="fas fa-crown me-2"></i> Go Premium Now
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-list me-2"></i> View All Features
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-white text-dark rounded-3 p-4 shadow-lg">
+                        <h2 class="display-1 fw-bold text-warning">M60</h2>
+                        <p class="lead">Per Month</p>
+                        <p class="text-muted">Or M580/year (Save M140)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Options -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Choose Your Premium Option</h2>
+            
+            <div class="row g-4">
+                <!-- Monthly Plan -->
+                <div class="col-lg-6">
+                    <div class="pricing-card">
+                        <div class="pricing-badge">MONTHLY</div>
+                        <h2 class="display-4 fw-bold text-warning mb-0">M60</h2>
+                        <p class="text-muted mb-4">per month</p>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> Everything in Free Plan</li>
+                            <li><i class="fas fa-check text-success"></i> Up to 5 Photos</li>
+                            <li><i class="fas fa-check text-success"></i> Advanced SEO</li>
+                            <li><i class="fas fa-check text-success"></i> Social Media Links</li>
+                            <li><i class="fas fa-check text-success"></i> Audio Description</li>
+                            <li><i class="fas fa-check text-success"></i> Priority Listing</li>
+                            <li><i class="fas fa-check text-success"></i> Business Updates</li>
+                        </ul>
+                        
+                        <a href="#register" class="btn btn-warning w-100">
+                            <i class="fas fa-shopping-cart me-2"></i> Choose Monthly
+                        </a>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="payment-method"><i class="fas fa-credit-card"></i></div>
+                            <div class="payment-method"><i class="fab fa-paypal"></i></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Yearly Plan -->
+                <div class="col-lg-6">
+                    <div class="pricing-card popular">
+                        <div class="pricing-badge">POPULAR - YEARLY</div>
+                        <h2 class="display-4 fw-bold text-warning mb-0">M580</h2>
+                        <p class="text-muted mb-4">per year (M48.33/month)</p>
+                        
+                        <ul class="feature-list mb-4">
+                            <li><i class="fas fa-check text-success"></i> Everything in Monthly</li>
+                            <li><i class="fas fa-check text-success"></i> Save M140 per year</li>
+                            <li><i class="fas fa-check text-success"></i> Free 3-month trial</li>
+                            <li><i class="fas fa-check text-success"></i> Priority Support</li>
+                            <li><i class="fas fa-check text-success"></i> Featured Listing</li>
+                            <li><i class="fas fa-check text-success"></i> Analytics Dashboard</li>
+                            <li><i class="fas fa-check text-success"></i> Custom Domain Option</li>
+                        </ul>
+                        
+                        <a href="#register" class="btn btn-warning w-100">
+                            <i class="fas fa-gem me-2"></i> Save with Yearly
+                        </a>
+                        
+                        <div class="mt-3">
+                            <small class="text-success">
+                                <i class="fas fa-bolt"></i> Most popular choice - Save 20%
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Premium Features</h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div>
+                            <h4>Business Photos</h4>
+                            <p class="text-muted mb-0">Upload up to 5 high-quality photos of your business.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h4>Advanced SEO</h4>
+                            <p class="text-muted mb-0">Get found first on Google with optimized keywords.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h4>Social Links</h4>
+                            <p class="text-muted mb-0">Add links to your social media profiles.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <div>
+                            <h4>Audio Description</h4>
+                            <p class="text-muted mb-0">Record an audio description of your business.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Business Updates</h4>
+                            <p class="text-muted mb-0">Update your business information anytime.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-highlight">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4>Priority Listing</h4>
+                            <p class="text-muted mb-0">Get featured at the top of search results.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <h2 class="text-center mb-4">Register Your Premium Business</h2>
+                            <p class="text-center text-muted mb-5">Fill out all required information to get your premium listing.</p>
+                            
+                            <form id="premiumPlanForm" data-validate>
+                                <!-- Basic Information -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Basic Information</h4>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="premiumBusinessName" class="form-label">Your Name or Business *</label>
+                                            <input type="text" class="form-control" id="premiumBusinessName" required>
+                                        </div>
+                                        
+                                        <div class="col-md-6 mb-3">
+                                            <label for="premiumPhoneNumber" class="form-label">Phone Number *</label>
+                                            <input type="tel" class="form-control" id="premiumPhoneNumber" 
+                                                   placeholder="Include country code e.g. +26658123456" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="premiumBusinessArea" class="form-label">Main Business Area *</label>
+                                        <select class="form-select" id="premiumBusinessArea" required>
+                                            <option value="">Select area</option>
+                                            <option value="maseru">Maseru</option>
+                                            <option value="berea">Berea</option>
+                                            <option value="butha-buthe">Butha-Buthe</option>
+                                            <option value="leribe">Leribe</option>
+                                            <option value="mafeteng">Mafeteng</option>
+                                            <option value="mohales-hoek">Mohale's Hoek</option>
+                                            <option value="mokhotlong">Mokhotlong</option>
+                                            <option value="qachas-nek">Qacha's Nek</option>
+                                            <option value="quthing">Quthing</option>
+                                            <option value="thaba-tseka">Thaba-Tseka</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="premiumBusinessDetails" class="form-label">Business Details *</label>
+                                        <textarea class="form-control" id="premiumBusinessDetails" rows="3" required
+                                                  placeholder="Enter All business details. The town, village, opening time, do you deliver etc"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Features -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Additional Features</h4>
+                                    
+                                    <div class="mb-3">
+                                        <label for="socialMediaLink" class="form-label">Social Media Link</label>
+                                        <input type="url" class="form-control" id="socialMediaLink" 
+                                               placeholder="Add Link to Any social Page. Leave it if you don't have">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="seoKeywords" class="form-label">SEO Keywords</label>
+                                        <textarea class="form-control" id="seoKeywords" rows="2"
+                                                  placeholder="For SEO: Add Custom Keywords separated by a comma. Or Leave it and we'll do it for you.
+E.g if you sell eggs you can write: mahe,eggs,tray ea mahe. etc."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Photos Upload -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Business Photos</h4>
+                                    <p class="text-muted mb-3">Add up to 5 pictures of your business.</p>
+                                    
+                                    <div class="file-upload-area" id="photoUploadArea">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                        <h5>Drag & Drop Photos Here</h5>
+                                        <p class="text-muted">or click to browse</p>
+                                        <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;">
+                                        <button type="button" class="btn btn-outline-primary mt-2" onclick="document.getElementById('photoUpload').click()">
+                                            <i class="fas fa-folder-open me-2"></i> Browse Files
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="uploaded-files" id="uploadedPhotos">
+                                        <!-- Uploaded files will appear here -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Audio Recording -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Audio Description</h4>
+                                    <p class="text-muted mb-3">Record an audio description of your business (max 25MB).</p>
+                                    
+                                    <div class="audio-recorder-preview">
+                                        <p><i class="fas fa-microphone text-primary me-2"></i>Use our <a href="tools.html">Voice Recorder Tool</a> to create your audio file, then upload it here.</p>
+                                        <input type="file" id="audioUpload" accept="audio/*" class="form-control mt-2">
+                                        <small class="text-muted">Maximum file size: 25MB</small>
+                                    </div>
+                                </div>
+                                
+                                <!-- Payment Information -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Payment Information</h4>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="paymentPlan" class="form-label">Select Plan *</label>
+                                            <select class="form-select" id="paymentPlan" required>
+                                                <option value="">Choose plan</option>
+                                                <option value="monthly">Monthly - M60/month</option>
+                                                <option value="yearly">Yearly - M580/year (Save M140)</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-6 mb-3">
+                                            <label for="paymentCode" class="form-label">Payment Code</label>
+                                            <input type="text" class="form-control" id="paymentCode" 
+                                                   placeholder="Insert payment code">
+                                            <div class="form-text">
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#paymentHelpModal">
+                                                    <i class="fas fa-question-circle"></i> Not sure about payment code? Click here.
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="freeTrial">
+                                        <label class="form-check-label" for="freeTrial">
+                                            Start with 7-day free trial
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Terms Agreement -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="premiumTerms" required>
+                                        <label class="form-check-label" for="premiumTerms">
+                                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and authorize payment *
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Submit Button -->
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-warning btn-lg px-5">
+                                        <i class="fas fa-crown me-2"></i> Register Premium Business
+                                    </button>
+                                    <p class="text-muted mt-3">
+                                        Need help? <a href="sales-agents.html">Contact a sales agent</a> for assistance.
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Help Modal -->
+    <div class="modal fade" id="paymentHelpModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Payment Instructions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>To get your payment code:</p>
+                    <ol>
+                        <li>Make payment via:
+                            <ul>
+                                <li>Mobile Money: +266 22334851</li>
+                                <li>Bank Transfer: Standard Bank Lesotho</li>
+                                <li>PayPal: payments@khoebong.com</li>
+                            </ul>
+                        </li>
+                        <li>Send proof of payment to our WhatsApp</li>
+                        <li>We will send you a payment code within 24 hours</li>
+                        <li>Enter the code in the payment code field</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Premium Plan Terms</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>By registering for the Premium Plan, you agree to:</p>
+                    <ul>
+                        <li>Monthly/Yearly payment as selected</li>
+                        <li>Automatic renewal unless cancelled</li>
+                        <li>7-day free trial (if selected)</li>
+                        <li>Refund policy: 30-day money back guarantee</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>KHOEBONG.COM</h5>
+                    <p class="mb-3">No Trends Just Business</p>
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h6>Call Us</h6>
+                            <p>+266 22334851</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                        <li><a href="free-plan.html"><i class="fas fa-gift"></i> Free Plan</a></li>
+                        <li><a href="premium-plan.html"><i class="fas fa-star"></i> Premium Plan</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Stay Updated</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2023</span> - 2025 Khoebong.com | Powered by Sothofy (PTY) LTD</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form-validator.js"></script>
+    
+    <!-- Premium Form Script -->
+    <script>
+        let uploadedPhotos = [];
+        let audioFile = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize form validator
+            new FormValidator('premiumPlanForm', {
+                showErrors: true,
+                realtimeValidation: true,
+                scrollToError: true
+            });
+            
+            // Photo upload handling
+            const photoUploadArea = document.getElementById('photoUploadArea');
+            const photoUploadInput = document.getElementById('photoUpload');
+            
+            // Drag and drop functionality
+            photoUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            photoUploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('dragover');
+            });
+            
+            photoUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                handlePhotoUpload(files);
+            });
+            
+            photoUploadInput.addEventListener('change', function() {
+                handlePhotoUpload(this.files);
+            });
+            
+            // Audio upload handling
+            const audioUploadInput = document.getElementById('audioUpload');
+            audioUploadInput.addEventListener('change', function() {
+                handleAudioUpload(this.files[0]);
+            });
+        });
+        
+        function handlePhotoUpload(files) {
+            if (!files || files.length === 0) return;
+            
+            // Check total photos limit (5)
+            if (uploadedPhotos.length + files.length > 5) {
+                showToast('Maximum 5 photos allowed. Please remove some before adding more.', 'error');
+                return;
+            }
+            
+            // Process each file
+            Array.from(files).forEach(file => {
+                // Check file type
+                if (!file.type.startsWith('image/')) {
+                    showToast(`Skipped ${file.name}: Not an image file`, 'warning');
+                    return;
+                }
+                
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`Skipped ${file.name}: File too large (max 5MB)`, 'error');
+                    return;
+                }
+                
+                // Add to uploaded photos array
+                uploadedPhotos.push({
+                    name: file.name,
+                    size: file.size,
+                    preview: URL.createObjectURL(file)
+                });
+            });
+            
+            updateUploadedPhotosDisplay();
+        }
+        
+        function handleAudioUpload(file) {
+            if (!file) return;
+            
+            // Check file type
+            if (!file.type.startsWith('audio/')) {
+                showToast('Please upload an audio file', 'error');
+                return;
+            }
+            
+            // Check file size (max 25MB)
+            if (file.size > 25 * 1024 * 1024) {
+                showToast('Audio file too large (max 25MB)', 'error');
+                return;
+            }
+            
+            audioFile = file;
+            
+            // Show audio file info
+            document.querySelector('.audio-recorder-preview').innerHTML = `
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    Audio file ready: ${file.name} (${formatFileSize(file.size)})
+                    <button type="button" class="btn btn-sm btn-outline-danger ms-2" onclick="removeAudioFile()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        }
+        
+        function removeAudioFile() {
+            audioFile = null;
+            document.querySelector('.audio-recorder-preview').innerHTML = `
+                <p><i class="fas fa-microphone text-primary me-2"></i>Use our <a href="tools.html">Voice Recorder Tool</a> to create your audio file, then upload it here.</p>
+                <input type="file" id="audioUpload" accept="audio/*" class="form-control mt-2">
+                <small class="text-muted">Maximum file size: 25MB</small>
+            `;
+            
+            // Re-attach event listener
+            document.getElementById('audioUpload').addEventListener('change', function() {
+                handleAudioUpload(this.files[0]);
+            });
+        }
+        
+        function updateUploadedPhotosDisplay() {
+            const container = document.getElementById('uploadedPhotos');
+            container.innerHTML = '';
+            
+            if (uploadedPhotos.length === 0) {
+                return;
+            }
+            
+            uploadedPhotos.forEach((photo, index) => {
+                const fileElement = document.createElement('div');
+                fileElement.className = 'uploaded-file';
+                fileElement.innerHTML = `
+                    <div>
+                        <i class="fas fa-image text-primary me-2"></i>
+                        ${photo.name}
+                        <span class="file-size ms-2">(${formatFileSize(photo.size)})</span>
+                    </div>
+                    <div>
+                        <span class="remove-file" onclick="removePhoto(${index})">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    </div>
+                `;
+                container.appendChild(fileElement);
+            });
+            
+            // Update upload area message
+            const remaining = 5 - uploadedPhotos.length;
+            document.querySelector('#photoUploadArea h5').textContent = 
+                `${uploadedPhotos.length} photo(s) uploaded (${remaining} remaining)`;
+        }
+        
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            updateUploadedPhotosDisplay();
+            
+            // Reset upload area message if no photos
+            if (uploadedPhotos.length === 0) {
+                document.querySelector('#photoUploadArea h5').textContent = 'Drag & Drop Photos Here';
+            }
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Form submission handling
+        document.getElementById('premiumPlanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form using FormValidator
+            const validator = new FormValidator('premiumPlanForm');
+            if (!validator.validateAll()) {
+                return;
+            }
+            
+            // Validate photos count
+            if (uploadedPhotos.length === 0) {
+                showToast('Please upload at least one photo for your premium listing', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                showToast('Premium registration successful! Your business will be live shortly.', 'success');
+                
+                // Reset form
+                this.reset();
+                uploadedPhotos = [];
+                audioFile = null;
+                updateUploadedPhotosDisplay();
+                removeAudioFile();
+                
+                // Show success modal
+                const successModal = new bootstrap.Modal(document.getElementById('successModal') || createSuccessModal());
+                successModal.show();
+                
+            }, 3000);
+        });
+        
+        function createSuccessModal() {
+            const modalHTML = `
+                <div class="modal fade" id="successModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Premium Registration Successful!</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <i class="fas fa-crown text-warning fa-4x mb-3"></i>
+                                <h4>Welcome to Premium!</h4>
+                                <p>Your premium business listing has been successfully registered.</p>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Your listing will be live within 24 hours. You'll receive a confirmation email.
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <a href="index.html" class="btn btn-warning">Go to Homepage</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            return document.getElementById('successModal');
+        }
+    </script>
+</body>
+</html>

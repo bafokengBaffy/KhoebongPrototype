@@ -1,0 +1,816 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Business | Khoebong.com</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .update-hero {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+        
+        .status-completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+        
+        .status-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+        
+        .update-history {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .update-type {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .update-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .field-change {
+            background: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+        }
+        
+        .change-old {
+            color: #ef4444;
+            text-decoration: line-through;
+        }
+        
+        .change-new {
+            color: #10b981;
+            font-weight: 500;
+        }
+        
+        .premium-badge {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store logo-icon"></i>
+                <span class="brand-text">KHOEBONG</span>
+                <small class="badge badge-pill">.com</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Plans</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="free-plan.html">Free Plan</a></li>
+                            <li><a class="dropdown-item" href="premium-plan.html">Premium Plan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="update.html"><i class="fas fa-sync-alt"></i> Update</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sales-agents.html"><i class="fas fa-users"></i> Agents</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> Tools</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="update-hero py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Update Your Business</h1>
+                    <p class="lead mb-4">Keep your business information current. Update contact details, photos, and more.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="premium-badge">PREMIUM FEATURE</span>
+                        <span class="text-white-50">Available only for premium businesses</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-sync-alt fa-6x text-white opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Login Section -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-lg mb-4">
+                        <div class="card-body p-5">
+                            <h3 class="mb-4">Update Your Business Information</h3>
+                            <p class="text-muted mb-4">
+                                Enter your Business Name and your Khoebo token to continue. 
+                                This feature is not on the free plan. 
+                                It will take a few hours for changes to show on Google. 
+                                Contact us if you want to remove your page.
+                            </p>
+                            
+                            <form id="updateLoginForm">
+                                <div class="mb-3">
+                                    <label for="businessName" class="form-label">Business Name (case sensitive) *</label>
+                                    <input type="text" class="form-control" id="businessName" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="khoebongToken" class="form-label">Khoebong token *</label>
+                                    <input type="text" class="form-control" id="khoebongToken" required>
+                                    <div class="form-text">
+                                        <a href="#" data-bs-toggle="modal" data-bs-target="#tokenHelpModal">
+                                            <i class="fas fa-question-circle"></i> Where can I find my token?
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="contactName" class="form-label">Your Name *</label>
+                                    <input type="text" class="form-control" id="contactName" required>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Continue to Update
+                                </button>
+                            </form>
+                            
+                            <div class="mt-4 text-center">
+                                <p class="text-muted">Not a premium business? <a href="premium-plan.html">Upgrade now</a></p>
+                                <p class="text-muted">Lost your token? <a href="about.html">Contact support</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Update History -->
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-lg mb-4">
+                        <div class="card-body p-5">
+                            <h3 class="mb-4">Update History</h3>
+                            <p class="text-muted mb-4">Recent updates to your business information will appear here.</p>
+                            
+                            <div class="update-history" id="updateHistory">
+                                <!-- History items will be loaded here -->
+                                <div class="text-center py-4">
+                                    <i class="fas fa-history fa-2x text-muted mb-3"></i>
+                                    <p class="text-muted">No update history yet.</p>
+                                    <p class="text-muted small">Login to see your update history</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Important Notes -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-exclamation-triangle text-warning me-2"></i> Important Notes</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-clock text-primary me-2"></i> Changes take 2-4 hours to appear on Google</li>
+                                <li class="mb-2"><i class="fas fa-sync text-primary me-2"></i> You can update once per day</li>
+                                <li class="mb-2"><i class="fas fa-images text-primary me-2"></i> Photo changes may take 24 hours</li>
+                                <li class="mb-2"><i class="fas fa-ban text-primary me-2"></i> Contact us to remove your page permanently</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Update Form (Hidden by default) -->
+    <section id="updateFormSection" class="py-5 bg-light" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h3 class="mb-0">Update Business Information</h3>
+                                <button type="button" class="btn btn-outline-secondary" onclick="cancelUpdate()">
+                                    <i class="fas fa-times me-2"></i> Cancel
+                                </button>
+                            </div>
+                            
+                            <div class="alert alert-info mb-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                You are updating: <strong id="updatingBusiness">Business Name</strong>
+                            </div>
+                            
+                            <form id="updateBusinessForm">
+                                <!-- Business Information -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Business Information</h4>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="updateBusinessName" class="form-label">Business Name</label>
+                                            <input type="text" class="form-control" id="updateBusinessName">
+                                        </div>
+                                        
+                                        <div class="col-md-6 mb-3">
+                                            <label for="updatePhoneNumber" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="updatePhoneNumber">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="updateBusinessArea" class="form-label">Business Area</label>
+                                        <select class="form-select" id="updateBusinessArea">
+                                            <option value="">Select area</option>
+                                            <option value="maseru">Maseru</option>
+                                            <option value="berea">Berea</option>
+                                            <option value="butha-buthe">Butha-Buthe</option>
+                                            <option value="leribe">Leribe</option>
+                                            <option value="mafeteng">Mafeteng</option>
+                                            <option value="mohales-hoek">Mohale's Hoek</option>
+                                            <option value="mokhotlong">Mokhotlong</option>
+                                            <option value="qachas-nek">Qacha's Nek</option>
+                                            <option value="quthing">Quthing</option>
+                                            <option value="thaba-tseka">Thaba-Tseka</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="updateBusinessDescription" class="form-label">Business Description</label>
+                                        <textarea class="form-control" id="updateBusinessDescription" rows="3"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Additional Information -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Additional Information</h4>
+                                    
+                                    <div class="mb-3">
+                                        <label for="updateSocialLink" class="form-label">Social Media Link</label>
+                                        <input type="url" class="form-control" id="updateSocialLink">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="updateKeywords" class="form-label">SEO Keywords</label>
+                                        <textarea class="form-control" id="updateKeywords" rows="2"
+                                                  placeholder="Add keywords separated by commas"></textarea>
+                                    </div>
+                                </div>
+                                
+                                <!-- Photos Update -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Update Photos</h4>
+                                    <p class="text-muted mb-3">You can update up to 5 photos. Existing photos will be replaced.</p>
+                                    
+                                    <div class="file-upload-area" id="updatePhotoUploadArea">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                        <h5>Drag & Drop New Photos Here</h5>
+                                        <p class="text-muted">or click to browse</p>
+                                        <input type="file" id="updatePhotoUpload" accept="image/*" multiple style="display: none;">
+                                        <button type="button" class="btn btn-outline-primary mt-2" onclick="document.getElementById('updatePhotoUpload').click()">
+                                            <i class="fas fa-folder-open me-2"></i> Browse Files
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="mt-3">
+                                        <h6>Current Photos</h6>
+                                        <div class="row g-2" id="currentPhotos">
+                                            <!-- Current photos will appear here -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Audio Update -->
+                                <div class="mb-4">
+                                    <h4 class="mb-3">Update Audio Description</h4>
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        Updating audio will replace your current audio description.
+                                    </div>
+                                    <input type="file" class="form-control" id="updateAudioFile" accept="audio/*">
+                                    <div class="form-text">Maximum file size: 25MB</div>
+                                </div>
+                                
+                                <!-- Submit Update -->
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-save me-2"></i> Submit Update
+                                    </button>
+                                    <p class="text-muted mt-3">
+                                        Note: Updates may take 2-4 hours to reflect on the website and Google.
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Help Modal -->
+    <div class="modal fade" id="tokenHelpModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Finding Your Khoebong Token</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Your Khoebong token was sent to you when you registered for the premium plan. Check:</p>
+                    <ul>
+                        <li>Registration confirmation email</li>
+                        <li>Welcome message on WhatsApp</li>
+                        <li>Account dashboard (if logged in)</li>
+                    </ul>
+                    <p>If you cannot find your token, please contact our support team.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>KHOEBONG.COM</h5>
+                    <p class="mb-3">No Trends Just Business</p>
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h6>Call Us</h6>
+                            <p>+266 22334851</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                        <li><a href="free-plan.html"><i class="fas fa-gift"></i> Free Plan</a></li>
+                        <li><a href="premium-plan.html"><i class="fas fa-star"></i> Premium Plan</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Stay Updated</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2023</span> - 2025 Khoebong.com | Powered by Sothofy (PTY) LTD</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form-validator.js"></script>
+    
+    <!-- Update Page Script -->
+    <script>
+        let currentBusiness = null;
+        let updatePhotos = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mock business data for demonstration
+            window.mockBusinesses = {
+                'Pizza Express Lesotho': {
+                    token: 'KHOE123456',
+                    name: 'Pizza Express Lesotho',
+                    phone: '+26656560456',
+                    area: 'maseru',
+                    description: 'Specializing in Pizza, Burgers and Platters. Eat in, order and delivery around Maseru.',
+                    socialLink: 'https://facebook.com/pizzaexpressls',
+                    keywords: 'pizza, burgers, platters, delivery, maseru',
+                    photos: [
+                        'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                        'https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ],
+                    audio: null,
+                    updates: [
+                        {
+                            type: 'Contact Update',
+                            date: '2024-01-15',
+                            changes: [{ field: 'Phone', old: '+26650123456', new: '+26656560456' }],
+                            status: 'completed'
+                        },
+                        {
+                            type: 'Description Update',
+                            date: '2023-12-05',
+                            changes: [{ field: 'Description', old: 'Pizza restaurant', new: 'Specializing in Pizza, Burgers and Platters...' }],
+                            status: 'completed'
+                        }
+                    ]
+                },
+                'Tech Solutions Lesotho': {
+                    token: 'KHOE789012',
+                    name: 'Tech Solutions Lesotho',
+                    phone: '+26650123456',
+                    area: 'maseru',
+                    description: 'IT services, software development, and tech support for businesses and individuals.',
+                    socialLink: 'https://linkedin.com/company/techsolutionsls',
+                    keywords: 'it services, software, tech support, development',
+                    photos: [
+                        'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+                    ],
+                    audio: null,
+                    updates: []
+                }
+            };
+            
+            // Login form submission
+            document.getElementById('updateLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const businessName = document.getElementById('businessName').value;
+                const token = document.getElementById('khoebongToken').value;
+                const contactName = document.getElementById('contactName').value;
+                
+                // Validate inputs
+                if (!businessName || !token || !contactName) {
+                    showToast('Please fill in all required fields', 'error');
+                    return;
+                }
+                
+                // Check if business exists (mock validation)
+                const business = window.mockBusinesses[businessName];
+                
+                if (!business) {
+                    showToast('Business not found. Please check the business name.', 'error');
+                    return;
+                }
+                
+                if (business.token !== token) {
+                    showToast('Invalid token. Please check your Khoebong token.', 'error');
+                    return;
+                }
+                
+                // Success - show update form
+                currentBusiness = business;
+                showUpdateForm(business);
+                showToast('Login successful! You can now update your business information.', 'success');
+            });
+            
+            // Update form submission
+            document.getElementById('updateBusinessForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitUpdate();
+            });
+            
+            // Photo upload handling for update form
+            const updatePhotoUpload = document.getElementById('updatePhotoUpload');
+            const updatePhotoUploadArea = document.getElementById('updatePhotoUploadArea');
+            
+            updatePhotoUpload.addEventListener('change', function() {
+                handleUpdatePhotoUpload(this.files);
+            });
+            
+            updatePhotoUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            updatePhotoUploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('dragover');
+            });
+            
+            updatePhotoUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                handleUpdatePhotoUpload(e.dataTransfer.files);
+            });
+        });
+        
+        function showUpdateForm(business) {
+            // Hide login section
+            document.querySelector('.col-lg-6:first-child').style.display = 'none';
+            
+            // Show update form section
+            document.getElementById('updateFormSection').style.display = 'block';
+            
+            // Update form header
+            document.getElementById('updatingBusiness').textContent = business.name;
+            
+            // Populate form fields
+            document.getElementById('updateBusinessName').value = business.name;
+            document.getElementById('updatePhoneNumber').value = business.phone;
+            document.getElementById('updateBusinessArea').value = business.area;
+            document.getElementById('updateBusinessDescription').value = business.description;
+            document.getElementById('updateSocialLink').value = business.socialLink || '';
+            document.getElementById('updateKeywords').value = business.keywords || '';
+            
+            // Display current photos
+            displayCurrentPhotos(business.photos);
+            
+            // Load update history
+            loadUpdateHistory(business.updates);
+            
+            // Scroll to update form
+            document.getElementById('updateFormSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function cancelUpdate() {
+            // Show login section
+            document.querySelector('.col-lg-6:first-child').style.display = 'block';
+            
+            // Hide update form section
+            document.getElementById('updateFormSection').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('updateLoginForm').reset();
+            document.getElementById('updateBusinessForm').reset();
+            
+            // Clear photos
+            updatePhotos = [];
+            document.getElementById('currentPhotos').innerHTML = '';
+            
+            currentBusiness = null;
+        }
+        
+        function displayCurrentPhotos(photos) {
+            const container = document.getElementById('currentPhotos');
+            container.innerHTML = '';
+            
+            if (!photos || photos.length === 0) {
+                container.innerHTML = '<div class="col-12"><p class="text-muted">No photos uploaded yet.</p></div>';
+                return;
+            }
+            
+            photos.forEach((photoUrl, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="position-relative">
+                        <img src="${photoUrl}" class="img-fluid rounded" alt="Business photo ${index + 1}">
+                        <div class="position-absolute top-0 end-0 m-1">
+                            <span class="badge bg-secondary">Current</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+        
+        function handleUpdatePhotoUpload(files) {
+            if (!files || files.length === 0) return;
+            
+            // Check total photos limit (5)
+            if (updatePhotos.length + files.length > 5) {
+                showToast('Maximum 5 photos allowed for update', 'error');
+                return;
+            }
+            
+            Array.from(files).forEach(file => {
+                // Check file type
+                if (!file.type.startsWith('image/')) {
+                    showToast(`Skipped ${file.name}: Not an image file`, 'warning');
+                    return;
+                }
+                
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast(`Skipped ${file.name}: File too large (max 5MB)`, 'error');
+                    return;
+                }
+                
+                // Add to update photos array
+                updatePhotos.push({
+                    name: file.name,
+                    size: file.size,
+                    file: file,
+                    preview: URL.createObjectURL(file)
+                });
+            });
+            
+            showToast(`${files.length} photo(s) ready for update`, 'success');
+        }
+        
+        function loadUpdateHistory(updates) {
+            const historyContainer = document.getElementById('updateHistory');
+            
+            if (!updates || updates.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-history fa-2x text-muted mb-3"></i>
+                        <p class="text-muted">No update history yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyContainer.innerHTML = '';
+            
+            updates.forEach(update => {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                
+                let statusClass = 'status-pending';
+                if (update.status === 'completed') statusClass = 'status-completed';
+                if (update.status === 'error') statusClass = 'status-error';
+                
+                item.innerHTML = `
+                    <div>
+                        <div class="update-type">${update.type}</div>
+                        <div class="update-date">${update.date}</div>
+                        ${update.changes.map(change => `
+                            <div class="field-change">
+                                <small>${change.field}: 
+                                    <span class="change-old">${change.old}</span> → 
+                                    <span class="change-new">${change.new}</span>
+                                </small>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div>
+                        <span class="status-badge ${statusClass}">${update.status}</span>
+                    </div>
+                `;
+                
+                historyContainer.appendChild(item);
+            });
+        }
+        
+        function submitUpdate() {
+            // Collect update data
+            const updateData = {
+                businessName: document.getElementById('updateBusinessName').value,
+                phone: document.getElementById('updatePhoneNumber').value,
+                area: document.getElementById('updateBusinessArea').value,
+                description: document.getElementById('updateBusinessDescription').value,
+                socialLink: document.getElementById('updateSocialLink').value,
+                keywords: document.getElementById('updateKeywords').value,
+                photos: updatePhotos,
+                audioFile: document.getElementById('updateAudioFile').files[0]
+            };
+            
+            // Validate at least one change
+            const hasChanges = checkForChanges(updateData);
+            
+            if (!hasChanges) {
+                showToast('No changes detected. Please make at least one change before submitting.', 'warning');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = document.querySelector('#updateBusinessForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+            submitBtn.disabled = true;
+            
+            // Simulate update process
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Add to update history
+                const newUpdate = {
+                    type: 'Business Information Update',
+                    date: new Date().toISOString().split('T')[0],
+                    changes: getChangeList(updateData),
+                    status: 'pending'
+                };
+                
+                currentBusiness.updates.unshift(newUpdate);
+                loadUpdateHistory(currentBusiness.updates);
+                
+                showToast('Update submitted successfully! Changes will be live within 2-4 hours.', 'success');
+                
+                // Reset update form
+                document.getElementById('updateBusinessForm').reset();
+                updatePhotos = [];
+                
+            }, 2000);
+        }
+        
+        function checkForChanges(updateData) {
+            // Compare with original data
+            if (updateData.businessName !== currentBusiness.name) return true;
+            if (updateData.phone !== currentBusiness.phone) return true;
+            if (updateData.area !== currentBusiness.area) return true;
+            if (updateData.description !== currentBusiness.description) return true;
+            if (updateData.socialLink !== (currentBusiness.socialLink || '')) return true;
+            if (updateData.keywords !== (currentBusiness.keywords || '')) return true;
+            if (updateData.photos.length > 0) return true;
+            if (updateData.audioFile) return true;
+            
+            return false;
+        }
+        
+        function getChangeList(updateData) {
+            const changes = [];
+            
+            if (updateData.businessName !== currentBusiness.name) {
+                changes.push({
+                    field: 'Business Name',
+                    old: currentBusiness.name,
+                    new: updateData.businessName
+                });
+            }
+            
+            if (updateData.phone !== currentBusiness.phone) {
+                changes.push({
+                    field: 'Phone',
+                    old: currentBusiness.phone,
+                    new: updateData.phone
+                });
+            }
+            
+            if (updateData.area !== currentBusiness.area) {
+                changes.push({
+                    field: 'Business Area',
+                    old: currentBusiness.area,
+                    new: updateData.area
+                });
+            }
+            
+            if (updateData.description !== currentBusiness.description) {
+                changes.push({
+                    field: 'Description',
+                    old: currentBusiness.description.substring(0, 50) + '...',
+                    new: updateData.description.substring(0, 50) + '...'
+                });
+            }
+            
+            if (updateData.photos.length > 0) {
+                changes.push({
+                    field: 'Photos',
+                    old: `${currentBusiness.photos.length} photo(s)`,
+                    new: `${updateData.photos.length} new photo(s) added`
+                });
+            }
+            
+            return changes;
+        }
+    </script>
+</body>
+</html>

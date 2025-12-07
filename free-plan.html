@@ -1,0 +1,747 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Plan | Khoebong.com</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .plan-hero {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .feature-list li i.fa-check {
+            color: #10b981;
+        }
+        
+        .feature-list li i.fa-times {
+            color: #ef4444;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .comparison-row {
+            display: flex;
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            align-items: center;
+        }
+        
+        .comparison-row:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-name {
+            flex: 2;
+            font-weight: 500;
+        }
+        
+        .plan-check {
+            flex: 1;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .step.active {
+            background: #4361ee;
+            color: white;
+        }
+        
+        .step.completed {
+            background: #10b981;
+            color: white;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50px;
+            width: 40px;
+            height: 2px;
+            background: #e9ecef;
+            transform: translateY(-50%);
+        }
+        
+        .step.completed:not(:last-child)::after {
+            background: #10b981;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store logo-icon"></i>
+                <span class="brand-text">KHOEBONG</span>
+                <small class="badge badge-pill">.com</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">Plans</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="free-plan.html">Free Plan</a></li>
+                            <li><a class="dropdown-item" href="premium-plan.html">Premium Plan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="update.html"><i class="fas fa-sync-alt"></i> Update</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sales-agents.html"><i class="fas fa-users"></i> Agents</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tools.html"><i class="fas fa-tools"></i> Tools</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="plan-hero py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Free Business Listing</h1>
+                    <p class="lead mb-4">Get your business online for free. No hidden fees, no credit card required.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#register" class="btn btn-light btn-lg">
+                            <i class="fas fa-store me-2"></i> Register Now
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-list me-2"></i> View Features
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-white text-dark rounded-3 p-4 shadow-lg">
+                        <h2 class="display-1 fw-bold text-success">M0</h2>
+                        <p class="lead">Per Month</p>
+                        <p class="text-muted">Free Forever</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg mb-4">
+                        <div class="card-body p-5">
+                            <h2 class="mb-4">What's Included in the Free Plan</h2>
+                            <p class="lead mb-4">You can register your business here for free. You can add the business name/your name, your contacts and explain what your business does. You have the option to also write down your business details in Sesotho.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="mb-3">Included Features</h4>
+                                    <ul class="feature-list">
+                                        <li><i class="fas fa-check"></i> Basic Business Listing</li>
+                                        <li><i class="fas fa-check"></i> Contact Information</li>
+                                        <li><i class="fas fa-check"></i> Business Description</li>
+                                        <li><i class="fas fa-check"></i> Location Details</li>
+                                        <li><i class="fas fa-check"></i> Basic SEO</li>
+                                        <li><i class="fas fa-check"></i> Mobile-Friendly Page</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="mb-3">Not Included</h4>
+                                    <ul class="feature-list">
+                                        <li><i class="fas fa-times"></i> Business Photos</li>
+                                        <li><i class="fas fa-times"></i> Social Media Links</li>
+                                        <li><i class="fas fa-times"></i> Audio Description</li>
+                                        <li><i class="fas fa-times"></i> Advanced SEO</li>
+                                        <li><i class="fas fa-times"></i> Priority Listing</li>
+                                        <li><i class="fas fa-times"></i> Business Updates</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-5">
+                                <h4 class="mb-3">Want More Features?</h4>
+                                <p>Want to add pictures, links, downloads, voice notes, SEO keywords and more? Upgrade to our premium plan for only M60.00 per month or M580.00 per year.</p>
+                                <a href="premium-plan.html" class="btn btn-primary">
+                                    <i class="fas fa-star me-2"></i> Upgrade to Premium
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- Comparison Table -->
+                    <div class="comparison-table mb-4">
+                        <div class="comparison-header">
+                            <h4 class="mb-0">Plan Comparison</h4>
+                        </div>
+                        <div class="comparison-body">
+                            <div class="comparison-row">
+                                <div class="feature-name">Business Listing</div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">Contact Info</div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">Business Photos</div>
+                                <div class="plan-check"><i class="fas fa-times text-danger"></i></div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">SEO Optimization</div>
+                                <div class="plan-check">Basic</div>
+                                <div class="plan-check">Advanced</div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">Social Links</div>
+                                <div class="plan-check"><i class="fas fa-times text-danger"></i></div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">Audio Description</div>
+                                <div class="plan-check"><i class="fas fa-times text-danger"></i></div>
+                                <div class="plan-check"><i class="fas fa-check text-success"></i></div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="feature-name">Price</div>
+                                <div class="plan-check">M0/month</div>
+                                <div class="plan-check">M60/month</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Tips -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5><i class="fas fa-lightbulb text-warning me-2"></i> Quick Tips</h5>
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Use clear business description</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Include accurate contact info</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Add location details</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Use both English & Sesotho</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <h2 class="text-center mb-4">Register Your Business for Free</h2>
+                            <p class="text-center text-muted mb-5">Fill the form below and submit. You're done.</p>
+                            
+                            <!-- Step Indicator -->
+                            <div class="step-indicator">
+                                <div class="step active" id="step1">1</div>
+                                <div class="step" id="step2">2</div>
+                                <div class="step" id="step3">3</div>
+                            </div>
+                            
+                            <!-- Registration Form -->
+                            <form id="freePlanForm" data-validate>
+                                <!-- Step 1: Basic Information -->
+                                <div class="form-step active" id="step1-content">
+                                    <h4 class="mb-4">Basic Information</h4>
+                                    
+                                    <div class="mb-3">
+                                        <label for="businessName" class="form-label">Your Name or Business Name *</label>
+                                        <input type="text" class="form-control" id="businessName" required>
+                                        <div class="form-text">Enter your personal name or your business name</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="phoneNumber" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phoneNumber" 
+                                               placeholder="Include country code, e.g., +26658123456" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="businessArea" class="form-label">Main Business Area *</label>
+                                        <select class="form-select" id="businessArea" required>
+                                            <option value="">Select area</option>
+                                            <option value="maseru">Maseru</option>
+                                            <option value="berea">Berea</option>
+                                            <option value="butha-buthe">Butha-Buthe</option>
+                                            <option value="leribe">Leribe</option>
+                                            <option value="mafeteng">Mafeteng</option>
+                                            <option value="mohales-hoek">Mohale's Hoek</option>
+                                            <option value="mokhotlong">Mokhotlong</option>
+                                            <option value="qachas-nek">Qacha's Nek</option>
+                                            <option value="quthing">Quthing</option>
+                                            <option value="thaba-tseka">Thaba-Tseka</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 2: Business Details -->
+                                <div class="form-step" id="step2-content">
+                                    <h4 class="mb-4">Business Details</h4>
+                                    
+                                    <div class="mb-3">
+                                        <label for="businessDescription" class="form-label">Business Description *</label>
+                                        <textarea class="form-control" id="businessDescription" rows="4" required
+                                                  placeholder="Use Sesotho or English or both. Explain what your business does. Give all the details customers may need."></textarea>
+                                        <div class="form-text">Describe your business in detail. Include services, products, hours, etc.</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="sesothoDescription" class="form-label">Sesotho Description (Optional)</label>
+                                        <textarea class="form-control" id="sesothoDescription" rows="3"
+                                                  placeholder="Haeba u lakatsa, ngolisa tlhaloso ea khoebo ea hau ka Sesotho."></textarea>
+                                        <div class="form-text">Haeba u lakatsa, ngolisa tlhaloso ea khoebo ea hau ka Sesotho.</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="businessAddress" class="form-label">Business Address</label>
+                                        <textarea class="form-control" id="businessAddress" rows="2"
+                                                  placeholder="Physical address of your business"></textarea>
+                                    </div>
+                                    
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="prevStep(1)">
+                                            <i class="fas fa-arrow-left me-2"></i> Back
+                                        </button>
+                                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Step 3: Review & Submit -->
+                                <div class="form-step" id="step3-content">
+                                    <h4 class="mb-4">Review & Submit</h4>
+                                    
+                                    <div class="card mb-4">
+                                        <div class="card-body">
+                                            <h5>Review Your Information</h5>
+                                            <div id="reviewContent">
+                                                <!-- Review content will be inserted here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="termsAgreement" required>
+                                            <label class="form-check-label" for="termsAgreement">
+                                                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a> *
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-navigation">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">
+                                            <i class="fas fa-arrow-left me-2"></i> Back
+                                        </button>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fas fa-paper-plane me-2"></i> Submit Registration
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <div class="text-center mt-5">
+                                <p class="text-muted">Need help filling the form? <a href="sales-agents.html">Contact a sales agent</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms of Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>By registering your business on Khoebong.com, you agree to our terms of service...</p>
+                    <!-- Add full terms here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>We respect your privacy and are committed to protecting your personal data...</p>
+                    <!-- Add full privacy policy here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>KHOEBONG.COM</h5>
+                    <p class="mb-3">No Trends Just Business</p>
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h6>Call Us</h6>
+                            <p>+266 22334851</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                        <li><a href="free-plan.html"><i class="fas fa-gift"></i> Free Plan</a></li>
+                        <li><a href="premium-plan.html"><i class="fas fa-star"></i> Premium Plan</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Stay Updated</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2023</span> - 2025 Khoebong.com | Powered by Sothofy (PTY) LTD</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form-validator.js"></script>
+    
+    <!-- Form Handling Script -->
+    <script>
+        let currentStep = 1;
+        
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active class from all steps
+            document.querySelectorAll('.step').forEach(el => {
+                el.classList.remove('active', 'completed');
+            });
+            
+            // Show current step
+            document.getElementById(`step${step}-content`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            // Mark previous steps as completed
+            for (let i = 1; i < step; i++) {
+                document.getElementById(`step${i}`).classList.add('completed');
+            }
+            
+            currentStep = step;
+            
+            // Update review content on step 3
+            if (step === 3) {
+                updateReviewContent();
+            }
+        }
+        
+        function nextStep(next) {
+            // Validate current step before proceeding
+            if (validateStep(currentStep)) {
+                showStep(next);
+            }
+        }
+        
+        function prevStep(prev) {
+            showStep(prev);
+        }
+        
+        function validateStep(step) {
+            let isValid = true;
+            
+            if (step === 1) {
+                const businessName = document.getElementById('businessName');
+                const phoneNumber = document.getElementById('phoneNumber');
+                const businessArea = document.getElementById('businessArea');
+                
+                if (!businessName.value.trim()) {
+                    showToast('Please enter your business name', 'error');
+                    businessName.focus();
+                    return false;
+                }
+                
+                if (!phoneNumber.value.trim()) {
+                    showToast('Please enter your phone number', 'error');
+                    phoneNumber.focus();
+                    return false;
+                }
+                
+                if (!businessArea.value) {
+                    showToast('Please select your business area', 'error');
+                    businessArea.focus();
+                    return false;
+                }
+            }
+            
+            if (step === 2) {
+                const businessDescription = document.getElementById('businessDescription');
+                
+                if (!businessDescription.value.trim()) {
+                    showToast('Please enter your business description', 'error');
+                    businessDescription.focus();
+                    return false;
+                }
+            }
+            
+            return isValid;
+        }
+        
+        function updateReviewContent() {
+            const reviewContent = document.getElementById('reviewContent');
+            
+            const data = {
+                businessName: document.getElementById('businessName').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                businessArea: document.getElementById('businessArea').value,
+                businessDescription: document.getElementById('businessDescription').value,
+                sesothoDescription: document.getElementById('sesothoDescription').value,
+                businessAddress: document.getElementById('businessAddress').value
+            };
+            
+            reviewContent.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Business Name:</strong><br>${data.businessName}</p>
+                        <p><strong>Phone Number:</strong><br>${data.phoneNumber}</p>
+                        <p><strong>Business Area:</strong><br>${data.businessArea}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Business Address:</strong><br>${data.businessAddress || 'Not provided'}</p>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <p><strong>Business Description:</strong></p>
+                        <p>${data.businessDescription}</p>
+                        ${data.sesothoDescription ? `
+                            <p><strong>Sesotho Description:</strong></p>
+                            <p>${data.sesothoDescription}</p>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize form validator
+            const formValidator = new FormValidator('freePlanForm', {
+                showErrors: true,
+                realtimeValidation: false,
+                scrollToError: true
+            });
+            
+            // Override form submission to handle multi-step
+            const form = document.getElementById('freePlanForm');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!validateStep(3)) {
+                    return;
+                }
+                
+                // Check terms agreement
+                const termsAgreement = document.getElementById('termsAgreement');
+                if (!termsAgreement.checked) {
+                    showToast('Please agree to the Terms of Service and Privacy Policy', 'error');
+                    termsAgreement.focus();
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+                submitBtn.disabled = true;
+                
+                // Simulate registration process
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    showToast('Your business has been registered successfully!', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Reset to step 1
+                    showStep(1);
+                    
+                    // Show success modal
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal') || createSuccessModal());
+                    successModal.show();
+                    
+                }, 2000);
+            });
+        });
+        
+        function createSuccessModal() {
+            const modalHTML = `
+                <div class="modal fade" id="successModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Registration Successful!</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <i class="fas fa-check-circle text-success fa-4x mb-3"></i>
+                                <h4>Congratulations!</h4>
+                                <p>Your business has been successfully registered on Khoebong.com.</p>
+                                <p class="text-muted">Your listing will be live within 24 hours.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            return document.getElementById('successModal');
+        }
+    </script>
+</body>
+</html>

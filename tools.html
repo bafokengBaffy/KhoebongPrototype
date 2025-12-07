@@ -1,0 +1,524 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Tools | Khoebong.com</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <style>
+        .tools-hero {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+        
+        .coming-soon {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coming-soon::before {
+            content: 'COMING SOON';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .instruction-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: #4361ee;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .recording-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        
+        .recording-dot {
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+            margin-right: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .audio-visualizer {
+            width: 100%;
+            height: 80px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .visualizer-bar {
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            background: linear-gradient(to top, #4361ee, #4cc9f0);
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .tool-preview {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tool-preview:hover {
+            transform: translateY(-10px);
+            border-color: #4361ee;
+        }
+        
+        .tool-icon {
+            font-size: 3rem;
+            color: #4361ee;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-store logo-icon"></i>
+                <span class="brand-text">KHOEBONG</span>
+                <small class="badge badge-pill">.com</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Plans</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="free-plan.html">Free Plan</a></li>
+                            <li><a class="dropdown-item" href="premium-plan.html">Premium Plan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="update.html"><i class="fas fa-sync-alt"></i> Update</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sales-agents.html"><i class="fas fa-users"></i> Agents</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tools.html"><i class="fas fa-tools"></i> Tools</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="tools-hero py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Khoebong Tech Tools</h1>
+                    <p class="lead mb-4">Use these tools as an alternative if you can't make things happen on the apps on your phone.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#voiceRecorder" class="btn btn-light btn-lg">
+                            <i class="fas fa-microphone me-2"></i> Voice Recorder
+                        </a>
+                        <a href="#tools" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-tools me-2"></i> All Tools
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-laptop-code fa-6x text-white opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Recorder -->
+    <section id="voiceRecorder" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg mb-4">
+                        <div class="card-body p-5">
+                            <h2 class="mb-4">Voice Recorder</h2>
+                            <p class="text-muted mb-4">Record audio for your business description, announcements, or any other audio content.</p>
+                            
+                            <!-- Voice Recorder Interface -->
+                            <div class="voice-recorder">
+                                <!-- Timer Display -->
+                                <div class="text-center mb-4">
+                                    <h1 class="recorder-timer" id="recordingTimer">00:00</h1>
+                                    <div id="recordingStatus" class="recorder-status status-info">Ready to record</div>
+                                </div>
+                                
+                                <!-- Waveform Visualizer -->
+                                <div class="audio-visualizer" id="waveform">
+                                    <!-- Visualizer bars will be generated here -->
+                                </div>
+                                
+                                <!-- Recording Indicator -->
+                                <div class="recording-indicator" id="recordingIndicator" style="display: none;">
+                                    <div class="recording-dot"></div>
+                                    <span class="text-danger fw-bold">RECORDING</span>
+                                </div>
+                                
+                                <!-- Controls -->
+                                <div class="recorder-controls">
+                                    <button class="recorder-btn record" id="recordBtn" title="Start Recording">
+                                        <i class="fas fa-microphone"></i>
+                                    </button>
+                                    <button class="recorder-btn stop" id="stopBtn" title="Stop Recording" disabled>
+                                        <i class="fas fa-stop"></i>
+                                    </button>
+                                    <button class="recorder-btn play" id="playBtn" title="Play Recording" disabled>
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="recorder-btn download" id="downloadBtn" title="Download Recording" disabled>
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                                
+                                <!-- Audio Player -->
+                                <div class="mt-4">
+                                    <audio id="audioPlayer" controls style="display: none;"></audio>
+                                </div>
+                                
+                                <!-- File Info -->
+                                <div class="mt-3 text-center" id="fileInfo" style="display: none;">
+                                    <small class="text-muted">File size: <span id="fileSize">0 KB</span></small>
+                                    <small class="text-muted ms-3">Duration: <span id="fileDuration">0s</span></small>
+                                </div>
+                            </div>
+                            
+                            <!-- Instructions -->
+                            <div class="instructions">
+                                <h5 class="mb-3">How to Use:</h5>
+                                
+                                <div class="instruction-step">
+                                    <div class="step-number">1</div>
+                                    <div>
+                                        <h6>Click the record button</h6>
+                                        <p class="text-muted mb-0">You might need to accept the microphone permission.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <div class="step-number">2</div>
+                                    <div>
+                                        <h6>Record your voice</h6>
+                                        <p class="text-muted mb-0">Speak clearly into your microphone. Maximum recording time: 5 minutes.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <div class="step-number">3</div>
+                                    <div>
+                                        <h6>Click stop when finished</h6>
+                                        <p class="text-muted mb-0">Your recording will be automatically saved.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <div class="step-number">4</div>
+                                    <div>
+                                        <h6>Play, listen, and download</h6>
+                                        <p class="text-muted mb-0">Click play to review your recording. Click download to save as MP3 file.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="instruction-step">
+                                    <div class="step-number">5</div>
+                                    <div>
+                                        <h6>Use your recording</h6>
+                                        <p class="text-muted mb-0">You can now upload it to Khoebong or send it to friends via WhatsApp.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- Tips & Tricks -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3"><i class="fas fa-lightbulb text-warning me-2"></i> Recording Tips</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Use a quiet room</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Speak clearly and slowly</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Keep microphone close</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Test recording first</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Use headphones for playback</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Common Uses -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3"><i class="fas fa-bullhorn text-primary me-2"></i> Common Uses</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-store me-2"></i> Business descriptions</li>
+                                <li class="mb-2"><i class="fas fa-bullhorn me-2"></i> Promotional messages</li>
+                                <li class="mb-2"><i class="fas fa-info-circle me-2"></i> Instructions & guides</li>
+                                <li class="mb-2"><i class="fas fa-gift me-2"></i> Special offers</li>
+                                <li class="mb-2"><i class="fas fa-calendar me-2"></i> Event announcements</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Browser Support -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="mb-3"><i class="fas fa-desktop text-info me-2"></i> Browser Support</h5>
+                            <p class="text-muted mb-2">Works best on:</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><i class="fab fa-chrome text-success me-2"></i> Chrome 60+</li>
+                                <li class="mb-1"><i class="fab fa-firefox text-warning me-2"></i> Firefox 55+</li>
+                                <li class="mb-1"><i class="fab fa-safari text-primary me-2"></i> Safari 10+</li>
+                                <li class="mb-1"><i class="fab fa-edge text-info me-2"></i> Edge 79+</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Tools -->
+    <section id="tools" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">More Tools Coming Soon</h2>
+            
+            <div class="tools-grid">
+                <!-- Image Compressor -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <h4>Image Compressor</h4>
+                    <p class="text-muted">Compress your business photos for faster loading without losing quality.</p>
+                </div>
+                
+                <!-- QR Code Generator -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h4>QR Code Generator</h4>
+                    <p class="text-muted">Create QR codes for your business page, contact info, or promotions.</p>
+                </div>
+                
+                <!-- Business Card Designer -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h4>Business Card Designer</h4>
+                    <p class="text-muted">Design and print professional business cards for your enterprise.</p>
+                </div>
+                
+                <!-- Social Media Scheduler -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Social Media Scheduler</h4>
+                    <p class="text-muted">Schedule posts for your social media pages in advance.</p>
+                </div>
+                
+                <!-- Invoice Generator -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                    <h4>Invoice Generator</h4>
+                    <p class="text-muted">Create professional invoices for your customers and clients.</p>
+                </div>
+                
+                <!-- Analytics Dashboard -->
+                <div class="tool-preview coming-soon">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h4>Analytics Dashboard</h4>
+                    <p class="text-muted">Track your business performance and customer engagement.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="alert alert-info d-inline-flex align-items-center">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span>Have tool suggestions? <a href="about.html" class="alert-link">Contact us</a> with your ideas!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5>KHOEBONG.COM</h5>
+                    <p class="mb-3">No Trends Just Business</p>
+                    <div class="contact-info">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h6>Call Us</h6>
+                            <p>+266 22334851</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="search.html"><i class="fas fa-search"></i> Search</a></li>
+                        <li><a href="free-plan.html"><i class="fas fa-gift"></i> Free Plan</a></li>
+                        <li><a href="premium-plan.html"><i class="fas fa-star"></i> Premium Plan</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Stay Updated</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2023</span> - 2025 Khoebong.com | Powered by Sothofy (PTY) LTD</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/voice-recorder.js"></script>
+    
+    <!-- Tools Page Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize voice recorder if on tools page
+            if (typeof VoiceRecorder !== 'undefined') {
+                window.voiceRecorder = new VoiceRecorder({
+                    showWaveform: true,
+                    maxRecordingTime: 300000 // 5 minutes
+                });
+            }
+            
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Add visualizer bars
+            createWaveformVisualizer();
+        });
+        
+        function createWaveformVisualizer() {
+            const waveform = document.getElementById('waveform');
+            if (!waveform) return;
+            
+            waveform.innerHTML = '';
+            const bars = 40;
+            
+            for (let i = 0; i < bars; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'visualizer-bar';
+                bar.style.left = `${(i / bars) * 100}%`;
+                bar.style.height = '20%';
+                waveform.appendChild(bar);
+            }
+        }
+        
+        // Export voice recorder functions for use in inline event handlers
+        function startRecording() {
+            if (window.voiceRecorder) {
+                window.voiceRecorder.startRecording();
+            }
+        }
+        
+        function stopRecording() {
+            if (window.voiceRecorder) {
+                window.voiceRecorder.stopRecording();
+            }
+        }
+        
+        function playRecording() {
+            if (window.voiceRecorder) {
+                window.voiceRecorder.togglePlayback();
+            }
+        }
+        
+        function downloadRecording() {
+            if (window.voiceRecorder) {
+                window.voiceRecorder.downloadRecording();
+            }
+        }
+    </script>
+</body>
+</html>
