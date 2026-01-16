@@ -1,6 +1,50 @@
-📋 Khoebong.com - UI/UX Prototype
+Khoebong.com - UI/UX Prototype 🎨
+Lesotho's Modern Business Directory Platform - A Design-First Prototype
+
+📋 Table of Contents
+🌟 Project Overview
+
+🎯 Design Goals
+
+✨ UI Features Showcased
+
+🏗️ Project Structure
+
+🎨 Design System
+
+🚀 Quick Start
+
+📱 Page-by-Page UI Breakdown
+
+💻 Technical Implementation
+
+🎭 Simulated Features
+
+🔧 Development Notes
+
+📱 Responsive Design Details
+
+🚀 Deployment
+
+🎯 Design Decisions & Rationale
+
+🔍 Code Quality & Standards
+
+📂 Asset Management
+
+🤝 Contributing to UI Improvements
+
+📞 Contact & Attribution
+
+📝 License & Usage
+
+🎖️ Project Badges
+
+⚠️ Important Disclaimers
 
 🌟 Project Overview
+This section describes the Khoebong.com prototype project
+
 Khoebong.com is a frontend-only UI/UX prototype for a modern business directory platform targeting small to medium-sized businesses in Lesotho. This is a design demonstration project showcasing the user interface, user experience, and visual design for a potential online business directory service.
 
 Live Prototype: https://khoebong-53405.web.app/
@@ -8,6 +52,8 @@ Live Prototype: https://khoebong-53405.web.app/
 ⚠️ IMPORTANT NOTE: This is a UI/UX PROTOTYPE ONLY. All backend functionality (Firebase, authentication, database operations) is simulated/mocked for demonstration purposes. The project focuses entirely on frontend design and user experience.
 
 🎯 Design Goals
+This section outlines the design objectives of the prototype
+
 Primary Objectives
 Demonstrate User Experience - Show how users would interact with a business directory
 
@@ -29,6 +75,8 @@ Stakeholders & Investors evaluating platform concept
 UI/UX Designers reviewing design patterns
 
 ✨ UI Features Showcased
+This section details the user interface features demonstrated in the prototype
+
 🎨 Visual Design Elements
 Modern Color Scheme - Professional blues and clean whites
 
@@ -60,495 +108,513 @@ Form Elements - Styled inputs, buttons, validation states
 
 Navigation - Responsive menu with active states
 
-🏗️ Project Structure (Frontend Only)
-text
-KhoebongPrototype/
-├── 📁 .firebase/                    # Firebase hosting cache (deployment only)
-├── 📄 .firebaserc                   # Firebase project configuration
-├── 📄 .gitignore                    # Git ignore rules
-├── 📄 .hintrc                       # Webhint configuration for code quality
-├── 📄 about.html                    # About page (static content)
-├── 📁 assets/                       # Static resources placeholder
-│   └── 📄 README.md                 # Assets documentation
-├── 📁 css/                          # Complete styling system
-│   ├── 📄 footer.css                # Footer component styles
-│   ├── 📄 nav.css                   # Navigation component styles
-│   ├── 📄 responsive.css            # Responsive design rules
-│   └── 📄 style.css                 # Main stylesheet (base styles)
-├── 📄 firebase.json                 # Firebase hosting configuration
-├── 📄 free-plan.html                # Free plan information page
-├── 📁 images/                       # UI images and mock content
-│   └── 📄 README.md                 # Image assets documentation
-├── 📄 index.html                    # Homepage (main entry point)
-├── 📁 js/                           # Frontend interactivity only
-│   ├── 📄 advanced-search.js        # UI for advanced search filters
-│   ├── 📁 data/                     # MOCK DATA ONLY - No real backend
-│   │   ├── 📄 businesses.js         # Sample business data (hardcoded)
-│   │   └── 📄 locations.js          # Sample location data (hardcoded)
-│   ├── 📄 form-handler.js           ** UI FORM HANDLING ONLY **
-│   │   └── # Simulates form submission (no actual backend calls)
-│   ├── 📄 form-validator.js         # Frontend validation (UI feedback only)
-│   ├── 📄 main.js                   # UI initialization and setup
-│   ├── 📄 search.js                 # Frontend search filtering (client-side)
-│   ├── 📄 toast.js                  # UI notification system (visual only)
-│   └── 📄 voice-recorder.js         ** UI DEMO ONLY - No actual recording **
-├── 📄 premium-plan.html             # Premium plan information page
-├── 📄 PROJECT_STRUCTURE.md          # Project documentation
-├── 📄 sales-agents.html             # Sales agents information page
-├── 📄 search.html                   # Search interface demonstration
-├── 📄 tools.html                    # Business tools page (UI demo)
-└── 📄 update.html                   # Business update UI (static form)
+🏗️ Project Structure
+This section explains the frontend-only project organization
+
+Directory Overview
+Root Level: HTML files for each main page
+
+CSS Directory: Modular stylesheets organized by component
+
+JavaScript Directory: Interactive features with mock data
+
+Assets Directory: Images and static resources
+
+Firebase Configuration: Deployment settings for Firebase Hosting
+
+Key Files
+index.html - Main homepage with hero section and business showcase
+
+search.html - Business search and filtering interface
+
+free-plan.html / premium-plan.html - Pricing and feature comparison
+
+update.html - Business management portal demonstration
+
+style.css / responsive.css - Main styling and responsive rules
+
+main.js / search.js - Core JavaScript functionality
+
 🎨 Design System
+This section details the visual design specifications
+
 Color Palette
-css
-/* Primary Colors */
---primary-blue: #3a86ff;      /* Main brand color */
---secondary-blue: #4361ee;    /* Interactive elements */
---light-blue: #e7f1ff;        /* Backgrounds, highlights */
+Primary Colors: Professional blues for brand identity
 
-/* Neutral Colors */
---dark-gray: #333333;         /* Headers, important text */
---medium-gray: #666666;       /* Body text */
---light-gray: #f5f5f5;        /* Backgrounds */
---border-gray: #e0e0e0;       /* Borders, dividers */
+Secondary Colors: Supporting hues for interactive elements
 
-/* Accent Colors */
---success-green: #4caf50;     /* Success states */
---warning-orange: #ff9800;    /* Warning states */
---error-red: #f44336;         /* Error states */
-Typography
-Primary Font: System fonts stack (Arial, Helvetica, sans-serif)
+Neutral Colors: Grayscale palette for text and backgrounds
 
-Headings: Bold, clear hierarchy (h1: 2.5rem, h2: 2rem, h3: 1.5rem)
+Accent Colors: Status indicators for success, warnings, errors
 
-Body Text: 16px base with 1.5 line height for readability
+Typography System
+Primary Font: System fonts stack for optimal performance
 
-Mobile Adjustments: Scale down for smaller screens
+Heading Hierarchy: Clear visual distinction between heading levels
+
+Body Text: Optimized for readability on all devices
+
+Mobile Adjustments: Proportional scaling for smaller screens
 
 Spacing System
-css
---space-xs: 4px;
---space-sm: 8px;
---space-md: 16px;
---space-lg: 24px;
---space-xl: 32px;
---space-xxl: 48px;
-🚀 Quick Start (Local Development)
+Consistent Units: Standardized spacing values across components
+
+Responsive Scaling: Adjustments based on viewport size
+
+Vertical Rhythm: Consistent spacing between content blocks
+
+🚀 Quick Start
+This section provides quick setup instructions
+
 Prerequisites
-Any modern web browser (Chrome, Firefox, Safari, Edge)
+Modern web browser (Chrome, Firefox, Safari, Edge recommended)
 
-Code editor (VS Code, Sublime Text, etc.)
+Code editor (optional, for viewing source code)
 
-Basic understanding of HTML/CSS/JavaScript
+Basic understanding of HTML/CSS/JavaScript (for development)
 
-Setup Instructions (5 Minutes)
-Download the project:
+Setup Instructions
+Download the project from GitHub repository
 
-bash
-# Clone from GitHub
-git clone https://github.com/bafokengBaffy/KhoebongPrototype.git
+Extract files to a local directory
 
-# Or download ZIP from GitHub
-# Extract to your preferred location
-Open the project:
+Open index.html in any web browser
 
-bash
-cd KhoebongPrototype
-View in browser:
+Navigate between pages using the menu links
 
-Simply double-click index.html in your file explorer
+Test responsive design by resizing browser window
 
-Or use a local server for best experience:
+Local Development Options
+Direct file access: Double-click HTML files
 
-bash
-# Using Python (if installed)
-python -m http.server 8000
-# Then visit http://localhost:8000
+Local server: Use Python or Node.js for better experience
 
-# Using Node.js (if installed)
-npx serve .
-# Then visit the provided local URL
-Explore the prototype:
-
-Navigate between pages using the menu
-
-Test the search functionality
-
-Try form interactions
-
-Resize browser to test responsiveness
+Code editor: Open in VS Code with Live Server extension
 
 📱 Page-by-Page UI Breakdown
+This section describes each page in the prototype
+
 1. Homepage (index.html)
-Purpose: Introduce the platform and value proposition
+Purpose: Platform introduction and value proposition
 
-Hero Section: "No Trends Just Business" messaging
+Key Sections: Hero banner, featured business, call-to-action buttons
 
-Call-to-Action Buttons: Register Business / Find Businesses
+Design Elements: Clean layout, prominent CTAs, business showcase
 
-Featured Business: Glamorous Farm showcase
-
-Contact Information: Phone, WhatsApp, address
-
-Responsive Footer: Complete contact details and links
+User Flow: Entry point to search, registration, or information
 
 2. Search Interface (search.html)
-Purpose: Demonstrate business discovery experience
+Purpose: Business discovery and filtering demonstration
 
-Filter System UI:
+Key Features: Location filters, category selection, plan type toggles
 
-Location selectors (Maseru, Berea, Mokhotlong)
+UI Components: Business cards with ratings, contact options, descriptions
 
-Category filters (Food & Restaurant, Retail, Services)
-
-Plan type toggles (Premium, Free)
-
-Business Cards:
-
-Rating stars display (visual only)
-
-Contact buttons (Call, WhatsApp - UI only)
-
-Location and description information
-
-Sort Controls: Relevance dropdown (UI demonstration)
-
-Results Counter: "Showing 8 of 850 businesses" (mock data)
+Interactive Elements: Filter application, sorting options, results display
 
 3. Business Plans (free-plan.html, premium-plan.html)
-Purpose: Showcase pricing and feature comparison
+Purpose: Pricing structure and feature comparison
 
-Plan Comparison Table: Side-by-side feature display
+Key Sections: Plan comparison table, feature breakdown, registration forms
 
-Feature Lists: Detailed breakdown of each plan
+Design Elements: Clear pricing display, feature lists, visual differentiation
 
-Pricing Display: M60.00/month for Premium (visual only)
-
-Registration Forms: UI forms (no actual submission)
+User Decision: Helps users choose appropriate plan level
 
 4. Update Portal (update.html)
-Purpose: Demonstrate premium business management
+Purpose: Premium business management interface
 
-Premium Feature Tag: Clear indication of paid feature
+Key Features: Business update form, history display, premium indicators
 
-Update Form: Business name and token inputs
+UI Components: Form validation, restricted access messaging, update tracking
 
-Update History: Placeholder for previous updates
+Design Focus: Premium user experience and value demonstration
 
-Restricted Access UI: Visual indication of premium requirement
-
-5. Additional Pages
-About Page: Company mission and vision
+5. Supporting Pages
+About Page: Company information and mission statement
 
 Sales Agents: Contact information for business representatives
 
-Tools Page: Resource links and utilities (UI mockup)
+Tools Page: Additional resources and utilities interface
 
-💻 Technical Implementation (Frontend Only)
+💻 Technical Implementation
+This section covers frontend technical details
+
 HTML Structure
-html
-<!-- Example Business Card Structure -->
-<div class="business-card">
-  <div class="business-header">
-    <h3 class="business-name">Pizza Express Lesotho</h3>
-    <div class="business-rating">⭐ ★ ★ ★ ★ (4.5)</div>
-  </div>
-  <div class="business-location">Maseru, Khubetsoana</div>
-  <p class="business-description">Specializing in Pizza, Burgers and Platters...</p>
-  <div class="business-actions">
-    <button class="btn-call">Call Now</button>
-    <button class="btn-whatsapp">WhatsApp</button>
-  </div>
-</div>
+Semantic HTML5 elements for accessibility
+
+Logical content hierarchy and sectioning
+
+Proper form structure with labels and inputs
+
+Responsive image handling with appropriate attributes
+
 CSS Architecture
-css
-/* Modular CSS Structure */
-/* 1. Base Styles (style.css) */
-/* 2. Component Styles (nav.css, footer.css) */
-/* 3. Responsive Rules (responsive.css) */
-/* 4. Utility Classes (included in style.css) */
+Modular CSS files for maintainability
 
-/* BEM Naming Convention Example */
-.business-card {}
-.business-card__header {}
-.business-card__rating {}
-.business-card__description {}
-.business-card--featured {}
-JavaScript (UI Interactions Only)
-javascript
-// Example: Form Validation (Frontend Only)
-function validateBusinessForm(formData) {
-  // FRONTEND VALIDATION ONLY
-  // Checks for UI feedback purposes
-  // NO BACKEND COMMUNICATION
-  
-  if (!formData.businessName) {
-    showToast('Please enter business name', 'error');
-    return false;
-  }
-  return true; // UI validation passed
-}
+Component-based styling approach
 
-// Example: Search Filtering (Client-Side Only)
-function filterBusinesses() {
-  // Filters MOCK DATA only
-  // All data is hardcoded in businesses.js
-  const filtered = mockBusinesses.filter(business => {
-    return matchesLocation(business) &&
-           matchesCategory(business) &&
-           matchesPlanType(business);
-  });
-  displayResults(filtered); // Updates UI only
-}
-🎭 Simulated Features (UI Only)
-What's Simulated:
-Search Functionality - Filters mock data only
+CSS variables for consistent theming
 
-Form Submission - Shows success/error states (no actual submission)
+Mobile-first responsive design strategy
 
-User Authentication - No real login/logout (UI states only)
+JavaScript Implementation
+Modular JavaScript organization
 
-Business Updates - Form UI with validation (no backend saving)
+Client-side data filtering and manipulation
 
-Voice Recording - UI demonstration only (no actual recording)
+Form validation and user feedback
 
-Toast Notifications - Visual feedback system (no backend triggers)
+UI state management and interactions
 
-Mock Data Location:
-Business Data: /js/data/businesses.js (hardcoded array)
+🎭 Simulated Features
+This section clarifies what functionality is simulated vs. real
 
-Location Data: /js/data/locations.js (hardcoded array)
+Simulated Functionality
+Search Results: Filtered from hardcoded mock data
 
-Form Data: No persistence - resets on page refresh
+Form Submissions: Visual feedback only, no data transmission
+
+User Authentication: UI state changes without actual login
+
+Business Updates: Form interface without backend persistence
+
+Voice Recording: UI demonstration without actual recording
+
+Notifications: Visual feedback system without server triggers
+
+Mock Data Structure
+Business information stored in JavaScript arrays
+
+Location data predefined for filtering
+
+Sample content for demonstration purposes
+
+Reset on page refresh (no persistence)
+
+Limitations
+No database connectivity or storage
+
+No server-side processing
+
+No user account management
+
+No real-time updates or synchronization
 
 🔧 Development Notes
+This section provides development guidelines
+
 Code Organization
-Separation of Concerns: HTML (structure), CSS (presentation), JS (behavior)
+Separation of concerns: HTML (structure), CSS (presentation), JS (behavior)
 
-Modular JavaScript: Each feature in separate file for clarity
+Modular file structure for easy maintenance
 
-CSS Methodology: Component-based styling with BEM influences
+Consistent naming conventions across files
 
-File Naming: Consistent kebab-case for all files
+Clear commenting for complex functionality
 
 Browser Compatibility
-Primary: Modern browsers (Chrome 80+, Firefox 75+, Safari 13+)
+Primary support for modern browsers
 
-Fallbacks: Basic functionality in older browsers
+Progressive enhancement approach
 
-Mobile: iOS Safari, Chrome for Android
+Fallback styling for older browsers
 
-Testing: Manual testing on common device sizes
+Testing on multiple device types
 
 Performance Considerations
-Image Optimization: Placeholder images used (real project would optimize)
+Optimized image usage and placeholders
 
-CSS Efficiency: Minimal unused styles, efficient selectors
+Efficient CSS selectors and organization
 
-JavaScript Loading: Non-critical JS deferred
+JavaScript loading and execution optimization
 
-Font Loading: System fonts for fastest rendering
+System font usage for fastest rendering
 
 📱 Responsive Design Details
-Breakpoints Implementation
-css
-/* Mobile First Approach */
-/* Base styles for mobile */
+This section explains responsive implementation
 
-/* Tablet */
-@media (min-width: 768px) {
-  .business-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+Breakpoint Strategy
+Mobile-first development approach
 
-/* Desktop */
-@media (min-width: 1024px) {
-  .business-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+Four primary breakpoints for different device categories
 
-/* Large Desktop */
-@media (min-width: 1440px) {
-  .container {
-    max-width: 1400px;
-  }
-}
+Fluid layouts between breakpoints
+
+Content prioritization for smaller screens
+
 Mobile-Specific Features
-Touch Targets: Minimum 44px buttons for touch
+Touch-optimized interface elements
 
-Viewport Meta: Proper scaling <meta name="viewport">
+Appropriate viewport configuration
 
-Touch Feedback: Visual feedback for all interactive elements
+Readable text sizes and spacing
 
-Keyboard Navigation: Accessible tab order and focus states
+Accessible navigation patterns
 
-🚀 Deployment (Static Hosting)
+Responsive Components
+Flexible grid layouts for business listings
+
+Adaptive navigation menus
+
+Resizing images and media
+
+Reflowing content based on available space
+
+🚀 Deployment
+This section covers hosting and deployment options
+
 Current Hosting
-Platform: Firebase Hosting (static files only)
+Platform: Firebase Hosting for static files
 
 URL: https://khoebong-53405.web.app/
 
-Configuration: firebase.json specifies public directory
+Configuration: Optimized for static content delivery
 
-Cache Settings: Optimized for static content delivery
+Cache Settings: Appropriate for prototype demonstration
 
 Alternative Hosting Options
-Since this is pure HTML/CSS/JS, you can host on:
+GitHub Pages for free static hosting
 
-GitHub Pages (free)
+Netlify with drag-and-drop deployment
 
-Netlify (free tier, easy drag-and-drop)
+Vercel for modern frontend projects
 
-Vercel (free tier)
+Traditional web servers (Apache, Nginx)
 
-Any web server (Apache, Nginx, etc.)
+Deployment Process
+Upload entire project folder to hosting provider
 
-Deployment Steps (Generic)
-bash
-# 1. Ensure all files are in project root
-# 2. Upload entire folder to hosting provider
-# 3. Set index.html as default document
-# 4. No server configuration needed
+Configure index.html as default document
+
+No server-side configuration required
+
+Set up custom domain if needed
+
 🎯 Design Decisions & Rationale
-Why Pure Frontend?
-Focus on UI/UX: Eliminate backend complexity during design phase
+This section explains design choices
 
-Faster Iteration: Quick changes without database/server concerns
+Why Pure Frontend Prototype?
+Focus on Design: Eliminate backend complexity during design phase
 
-Client Presentation: Easy to share and demonstrate to stakeholders
+Rapid Iteration: Quick changes without database/server constraints
 
-Cost Effective: No hosting costs during design phase
+Client Presentation: Easy to share and demonstrate concepts
 
-Clear Scope: Well-defined deliverable (design prototype)
+Cost Efficiency: No hosting costs during design exploration
 
-UI Patterns Chosen
+Clear Deliverable: Well-defined design artifact for stakeholders
+
+UI Pattern Selection
 Card Layouts: Familiar pattern for business listings
 
-Filter Sidebar: Common e-commerce/directory pattern
+Filter Sidebar: Common e-commerce/directory interface pattern
 
-Sticky Navigation: Easy access on all pages
+Sticky Navigation: Persistent access to main features
 
-Progressive Disclosure: Show more details as user engages
+Progressive Disclosure: Information revealed as needed
 
-Consistent CTAs: Clear primary actions throughout
+Clear Call-to-Action: Obvious next steps for users
+
+Design Principles Applied
+Consistency: Uniform styling across all pages
+
+Clarity: Clear information hierarchy and grouping
+
+Efficiency: Minimal clicks to achieve goals
+
+Feedback: Visual response to user interactions
+
+Accessibility: Basic accessibility considerations implemented
 
 🔍 Code Quality & Standards
+This section describes code quality measures
+
 Included Tools
-.hintrc: Webhint configuration for accessibility and best practices
+Webhint configuration for accessibility and best practices
 
-.gitignore: Standard frontend project exclusions
+Standard .gitignore for frontend projects
 
-Clean Structure: Organized folder hierarchy
+Organized folder hierarchy for maintainability
 
 Best Practices Implemented
-Semantic HTML: Proper use of HTML5 elements
+Semantic HTML elements for better accessibility
 
-ARIA Attributes: Basic accessibility enhancements
+Basic ARIA attributes where applicable
 
-CSS Variables: Consistent theming system
+CSS custom properties for consistent theming
 
-JavaScript Modules: Organized, maintainable code
+Modular JavaScript organization
 
-Responsive Images: srcset where applicable
+Responsive image handling techniques
+
+Quality Assurance
+Manual testing across device sizes
+
+Cross-browser compatibility checks
+
+Code organization and commenting
+
+Performance consideration in asset usage
 
 📂 Asset Management
-Images
-Location: /images/ directory
+This section covers asset organization
 
-Formats: JPEG, PNG, SVG (as needed)
+Image Assets
+Organized in dedicated images directory
 
-Optimization: Manual optimization for prototype
+Appropriate formats for different use cases
 
-Placeholders: Used where real images not available
+Placeholder images for prototype demonstration
 
-Fonts
-Strategy: System fonts for performance
+Consideration for future optimization needs
 
-Icons: CSS/Unicode icons (no icon font library)
+Font Strategy
+System fonts for optimal performance
 
-Future Consideration: Custom font for brand identity
+Unicode and CSS icons where needed
+
+Scalable approach for future branding
+
+Performance-first typography decisions
+
+Asset Optimization
+Manual optimization for prototype stage
+
+Consideration for production optimization
+
+Organized file structure for easy updates
+
+Documentation for asset usage
 
 🤝 Contributing to UI Improvements
+This section guides potential contributors
+
 For Designers
-Modify CSS variables in css/style.css for theming
+Modify CSS variables for theme adjustments
 
-Update component styles in respective CSS files
+Update component styles in respective files
 
-Add new HTML components with corresponding CSS/JS
+Create new visual components with matching styles
 
-Test across breakpoints after changes
+Test changes across all responsive breakpoints
 
 For Developers
-Add new interactive features in separate JS files
+Add interactive features in separate JavaScript files
 
-Extend mock data in /js/data/ directory
+Extend mock data structures as needed
 
 Create new page templates following existing patterns
 
-Ensure all interactions work without backend
+Ensure all features work without backend dependencies
+
+Contribution Process
+Review existing design patterns and styles
+
+Make incremental changes for clarity
+
+Test thoroughly across different scenarios
+
+Maintain consistency with overall design system
 
 📞 Contact & Attribution
+This section provides contact information
+
 Project Creator
-Bafokeng Khoali - UI/UX Designer & Frontend Developer
+Name: Bafokeng Khoali
+
+Role: UI/UX Designer & Frontend Developer
 
 GitHub: @bafokengBaffy
 
 Repository: KhoebongPrototype
 
 Business Information
-Company: Sothofy (PTY) LTD
+business : Baffy's Computer solutuins 
 
 Location: Lesotho
 
-Contact: +266 22334851, +266 58495412
+Contact: +266 63210786
+Address: Ha Pita, PO Box 1279, Maseru 100, Lesotho
 
-Address: Ha Mabote, PO Box 1266, Maseru 100, Lesotho
+Support & Inquiries
+Project demonstration and review
+
+Design feedback and suggestions
+
+Business inquiries related to concept
+
+Technical questions about implementation
 
 📝 License & Usage
+This section specifies usage rights
+
 Usage Rights
-Code: Open for review and demonstration purposes
+Code Review: Open for examination and learning
 
-Design: Copyright of the creator
+Design Inspiration: Available as reference material
 
-Content: Mock data for demonstration only
+Demonstration: Suitable for portfolio and presentation
 
-Commercial Use: Not intended for production without backend development
+Educational Use: Helpful for learning frontend development
 
-Attribution
-If using this design as inspiration or reference:
+Restrictions
+Commercial Use: Not ready for production implementation
 
-text
-UI Design based on Khoebong Prototype by Bafokeng Khoali
-https://github.com/bafokengBaffy/KhoebongPrototype
+Backend Integration: Requires substantial development work
+
+Data Usage: Mock data not suitable for real business information
+
+Modification Rights: Subject to creator's permissions
+
+Attribution Guidelines
+Credit original design when used as inspiration
+
+Reference the prototype in related work
+
+Acknowledge the creator in presentations
+
+Respect the design intent and purpose
+
 🎖️ Project Badges
-https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white
-https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white
-https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
-https://img.shields.io/badge/UI%252FUX-Prototype-ff6b6b?style=for-the-badge
-https://img.shields.io/badge/Responsive-Design-4ecdc4?style=for-the-badge
-https://img.shields.io/badge/Hosted%2520on-Firebase-ffca28?style=for-the-badge&logo=firebase
+Visual indicators of technologies and status
+
+HTML5 - Modern semantic markup
+
+CSS3 - Advanced styling and layout
+
+JavaScript - Client-side interactivity
+
+UI/UX Prototype - Design demonstration focus
+
+Responsive Design - Mobile-first approach
+
+Firebase Hosting - Current deployment platform
 
 ⚠️ Important Disclaimers
-PROTOTYPE ONLY: This is a frontend demonstration, not a production application
+This section clarifies prototype limitations
 
-NO BACKEND: All data is hardcoded/mocked; no database or server operations
+Critical Limitations
+PROTOTYPE ONLY: Frontend demonstration, not production application
 
-FORM SUBMISSIONS: Forms provide UI feedback only; no data is saved or transmitted
+NO BACKEND: All data is hardcoded; no server operations
 
-AUTHENTICATION: Login/logout states are simulated for UI demonstration
+FORM SIMULATION: UI feedback only; no data saving or transmission
 
-PAYMENT PROCESSING: No real payment processing; all pricing is visual only
+AUTHENTICATION MOCK: Login states simulated for demonstration
 
-BUSINESS DATA: Sample businesses and information are fictional/demonstration only
+PAYMENT UI ONLY: Pricing display without actual processing
 
-Purpose: This project serves as a UI/UX design prototype and portfolio piece to demonstrate visual design, user experience, and frontend development skills for a potential business directory platform concept.
+SAMPLE DATA: Business information is fictional/demonstration
 
+Purpose Statement
+This project serves as a UI/UX design prototype and portfolio piece to demonstrate visual design, user experience, and frontend development skills for a potential business directory platform concept.
+
+Final Note
 "A clean, focused interface for Lesotho's business community - demonstrating the power of good design."
 
-Last Updated: January 2025
+Last Updated: 16 January 2026
 Version: UI Prototype 1.0
 Status: Design Demonstration
-Live Demo: khoebong-53405.web.app
+Live Demo: https://khoebong-53405.web.app/
 
